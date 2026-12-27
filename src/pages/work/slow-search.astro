@@ -1,0 +1,39 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="slow-search">
+  <section><h2>The problem</h2><div class="t">
+    <p>A customer export for one small location ran for more than a minute. While it ran, it asked the database for a huge amount of memory and slowed other work down.</p></div></section>
+  <section><h2>The cause</h2><div class="t">
+    <p>The filter said: the customer belongs to this location, <b>or</b> the customer is shared with it. The two halves of that OR were in different tables.</p>
+    <p>SQL Server couldn’t use an index for both at once. It read the whole customer table, 250M+ records, and sized its memory request for that.</p></div></section>
+  <figure><div class="sql">
+    <div><h3>Before: read everything, then check</h3><pre tabindex="0" set:html={`SELECT ...
+FROM   Customer c
+WHERE  c.LocationId = @location
+   <mark>OR</mark> EXISTS (
+        SELECT 1 FROM SharedCustomer s
+        WHERE  s.CustomerId = c.Id
+          AND  s.LocationId = @location)`}></pre></div>
+    <div><h3>After: find the few, then read them</h3><pre tabindex="0" set:html={`SELECT ...
+FROM   Customer c
+WHERE  c.Id <mark class="ok">IN</mark> (
+        SELECT Id FROM Customer
+        WHERE  LocationId = @location
+        <mark class="ok">UNION ALL</mark>
+        SELECT CustomerId FROM SharedCustomer
+        WHERE  LocationId = @location)`}></pre></div></div>
+    <figcaption>Simplified, with example table names. Each half can now go straight to its own index.</figcaption></figure>
+  <section><h2>How I proved it</h2><div class="t"><ul>
+    <li>I compared the rows from the old and new query for every test location with shared customers. They matched.</li>
+    <li>I read the query plan before and after: two index lookups replaced one full read.</li>
+    <li>I used UNION ALL, not UNION. The ids go into an IN, so repeats don’t matter, and it saves a sort.</li></ul></div></section>
+  <section><h2>The result</h2><div class="t">
+    <p>73 seconds became 119 milliseconds. The memory request fell from hundreds of gigabytes to under 5 MB, so the search stopped slowing everyone else down.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>A query can look harmless and still be shaped so that no index can help. I now read the plan and the memory request, not only the time.</p></div></section>
+</Case>
+<style>
+.sql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.sql h3{margin-bottom:12px}
+@media(max-width:900px){.sql{grid-template-columns:minmax(0,1fr)}}
+</style>

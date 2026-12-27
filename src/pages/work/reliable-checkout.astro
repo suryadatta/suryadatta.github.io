@@ -1,0 +1,24 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="reliable-checkout">
+  <section><h2>The problem</h2><div class="t">
+    <p>One online checkout can create several orders: a massage today, a facial next week, a package on top. The guest pays once, and the system has to share that payment out correctly.</p>
+    <p>Most of the time it did. When it didn’t, an order could show as unpaid, the tax could be off, or a failed checkout could leave nothing behind to work from. Each one took a person to sort out.</p></div></section>
+  <figure>
+    <div class="lane"><h3>Before</h3><ol class="flow"><li><b>One payment</b>For a cart with two visits</li><li><b>Two orders</b>One for each visit</li><li class="hot"><b>Share goes missing</b>One order shows as unpaid</li><li class="hot"><b>Staff step in</b>And work out what happened</li></ol></div>
+    <div class="lane"><h3>After</h3><ol class="flow"><li><b>One payment</b>For a cart with two visits</li><li><b>Two orders</b>One for each visit</li><li class="good"><b>Shared out</b>Each order gets its part, linked to the card charge</li><li class="good"><b>Both show paid</b>Nothing for staff to fix</li></ol></div>
+    <figcaption>How a payment split across orders behaved before and after.</figcaption></figure>
+  <section><h2>What I did</h2><div class="t"><ul>
+    <li><b>Rewrote how payments are shared.</b> Deposits and prepaid packages now follow clear rules for which order they pay.</li>
+    <li><b>Kept a link to every charge.</b> New database fields record which card charge paid for which order, so any payment can be traced.</li>
+    <li><b>Stopped deleting failed orders.</b> When a checkout fails, the order stays, so there is a record of what happened.</li>
+    <li><b>Made the totals agree.</b> I fixed the cases where the total before tax didn’t match.</li>
+    <li><b>Fixed the main cause of duplicate charges.</b></li></ul></div></section>
+  <section><h2>The trade-off</h2><div class="t">
+    <p>I planned about four sprints and the core took six. Packages, deposits and tax had cases we only found along the way. I chose to cover them, because an almost correct payment is still wrong. The changes went out behind feature switches, so they could be turned off without a new release.</p></div></section>
+  <section><h2>The result</h2><div class="t">
+    <p>Payments land on the right order, tax totals match, and a failed checkout leaves something to work from, on a checkout used 20,000+ times a day.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>Payment problems hide in combinations. Each product worked alone, and the trouble came when a guest bought two at once. I now test the mix, not only the parts.</p></div></section>
+</Case>

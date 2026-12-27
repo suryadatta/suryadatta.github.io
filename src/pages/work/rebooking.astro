@@ -1,0 +1,26 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="rebooking">
+  <section><h2>The problem</h2><div class="t">
+    <p>Rebooking is how salons keep their clients. The best moment to book the next visit is while the client is still at the desk, and staff needed a quick way to do it.</p>
+    <p>The deadline was tight enough that stopping the project was discussed.</p></div></section>
+  <figure><ol class="flow">
+    <li><b>Staff screens</b>Start from the calendar or the point of sale</li>
+    <li class="good"><b>React app</b>Pick a service, a person and a time</li>
+    <li class="good"><b>Node.js service</b>Keeps tokens and rules out of the browser</li>
+    <li class="good"><b>.NET APIs</b>Hold the card, then save the booking</li>
+    <li><b>SQL Server</b>The booking, and which visit it came from</li></ol>
+    <figcaption>What I built or extended is in blue. A new app sits beside the existing system, so it can ship on its own, while the booking rules stay where they already work.</figcaption></figure>
+  <section><h2>What I decided</h2><div class="t"><ul>
+    <li><b>Build beside the old system.</b> A new screen with its own releases, calling the booking rules that already existed. Rewriting those rules would have missed the date.</li>
+    <li><b>Hold the card before booking.</b> If the hold fails, nothing is booked, so staff never have to undo a half-finished visit.</li>
+    <li><b>Treat “no answer” as its own result.</b> If the network drops while a booking is being saved, the app doesn’t guess. That avoids both a double booking and a slot locked for no reason.</li>
+    <li><b>Write every decision down.</b> 170+ product and technical decisions went into one log, so no question had to be settled twice.</li></ul></div></section>
+  <section><h2>The trade-off</h2><div class="t">
+    <p>A separate service means one more thing to deploy and watch. I accepted that for the speed of shipping alone, then moved the product onto our shared app platform in December, so there was no separate app left to maintain.</p></div></section>
+  <section><h2>The result</h2><div class="t">
+    <p>It went live in six weeks, ahead of plan, in English, Spanish and French, with 700+ automated tests, health checks, alerts and a daily check on production.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>Shipping isn’t the finish line. I now agree at the start how we’ll know people are using a product, and follow up with them after launch.</p></div></section>
+</Case>

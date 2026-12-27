@@ -1,0 +1,21 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="payment-service">
+  <section><h2>The problem</h2><div class="t">
+    <p>Booker’s card payments go through one service, which talks to three payment processors. It was built on .NET Framework and Windows, and the rest of our platform is moving to modern .NET.</p>
+    <p>A service like this is risky to change and risky to leave alone. The other systems that call it can’t stop while it moves.</p></div></section>
+  <figure><ol class="flow">
+    <li class="good"><b>Record</b>Capture payment flows on the old version</li><li class="good"><b>Rebuild</b>Move the API and background job to .NET 10</li>
+    <li class="good"><b>Replay</b>Run the same flows and compare every answer</li><li class="good"><b>Run both</b>Old and new side by side in the test environment</li><li><b>Go live</b>Move traffic over, with a way back</li></ol>
+    <figcaption>The steps in green are done. Going live comes after full testing with the systems that call it.</figcaption></figure>
+  <section><h2>What I decided</h2><div class="t"><ul>
+    <li><b>Keep the contract.</b> Addresses and request formats stay the same, so the systems that call it shouldn’t need a code change.</li>
+    <li><b>Prove it, don’t assume it.</b> Payment flows recorded on the old version are replayed against the new one. Any difference has to be one I chose.</li>
+    <li><b>Make it better, not only newer.</b> Errors are now short and clear, and each carries an ID that finds the full story in the logs.</li>
+    <li><b>Move to Linux containers.</b> One image can run in every environment, and there are no Windows servers to patch.</li></ul></div></section>
+  <section><h2>The trade-off</h2><div class="t">
+    <p>I kept the existing data layer instead of replacing it as well. Changing the framework and the way data is saved at the same time would make any difference much harder to explain.</p></div></section>
+  <section><h2>Where it is now</h2><div class="t">
+    <p>The new version builds, passes 3,200+ automated tests, and gives matching results for charges, refunds and voids across all three processors, apart from the improvements I made on purpose. It isn’t live yet. Next are end-to-end tests with the rest of the system, and a load test.</p></div></section>
+</Case>

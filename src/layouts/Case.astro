@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+import Rebook from '../components/visuals/Rebook.astro';
+import Bars from '../components/visuals/Bars.astro';
+import Ledger from '../components/visuals/Ledger.astro';
+import Report from '../components/visuals/Report.astro';
+import Freeze from '../components/visuals/Freeze.astro';
+import Layers from '../components/visuals/Layers.astro';
+import Parity from '../components/visuals/Parity.astro';
+import { cases } from '../data/site.js';
+const { slug } = Astro.props;
+const i = cases.findIndex(c => c.slug === slug), c = cases[i], next = cases[(i + 1) % cases.length];
+const Visual = { rebooking: Rebook, 'slow-search': Bars, 'reliable-checkout': Ledger, 'bug-investigator': Report, releases: Freeze, testing: Layers, 'payment-service': Parity }[slug];
+---
+<Base title={`${c.title} | Surya Datta`} description={c.line}>
+  <section class="wrap"><div class:list={['head', c.field]}><div><h1>{c.title}</h1><p>{c.line}</p></div><Visual /></div>
+    <dl><div><dt>Result</dt><dd>{c.big} {c.bigNote}</dd></div><div><dt>My role</dt><dd>{c.role}</dd></div><div><dt>When</dt><dd>{c.when}</dd></div><div><dt>Built with</dt><dd>{c.stack}</dd></div></dl></section>
+  <div class:list={['case wrap', slug]}><slot /></div>
+  <section class="wrap nx"><a class:list={[next.field]} href={`/work/${next.slug}/`}><span class="go">Next story</span><h2>{next.title}</h2><p>{next.line}</p></a></section>
+</Base>
+<style>
+.head{border-radius:20px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:center;margin-top:12px}
+h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.035em}.head p{font-size:19.5px}.head>div>h1+p{margin-top:18px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;padding-block:30px;border-bottom:1px solid var(--rule)}dt{font-size:15px}dd{font-weight:600;color:var(--ink);line-height:1.35}
+.nx{padding-bottom:64px}.nx a{display:block;border-radius:20px;padding:clamp(26px,4vw,48px);text-decoration:none}.nx h2{margin:8px 0}.nx a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.head{padding:28px 16px}.head>div:first-child{padding-inline:10px}}
+</style>
+<style is:global>
+.case{--good:#d5f0e0;padding-block:clamp(44px,6vw,76px);display:grid;gap:clamp(36px,4.6vw,60px)}.case.rebooking{--good:#d6e1ff}
+.case>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}.case>section>h2{font-size:26px}
+.case .t{display:grid;gap:16px;align-content:start;font-size:18px;max-width:68ch}.case .t ul{padding-left:20px}.case .t li+li{margin-top:10px}.case li::marker{color:var(--blue)}
+.case figure{background:var(--grey);border-radius:20px;padding:clamp(20px,3.4vw,44px)}.case figcaption{margin-top:20px;font-size:16px;max-width:78ch}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:30px}
+.flow li{position:relative;background:#fff;border-radius:12px;padding:16px;font-size:15.5px;line-height:1.4}.flow li b{display:block;font-size:17.5px;line-height:1.25;margin-bottom:5px}
+.flow li:not(:last-child)::after{content:'';position:absolute;right:-21px;top:50%;width:9px;height:9px;border:solid #7d879b;border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow li.good{background:var(--good);color:#333c4e}.flow li.hot{background:#ffded5;color:#5f2a1e}
+.lane+.lane{margin-top:32px}.case figure h3{font-size:19px;margin-bottom:12px}
+.case pre{margin:0;overflow-x:auto;background:var(--ink);color:#e4e9f5;border-radius:12px;padding:20px;font:15px/1.6 Consolas,ui-monospace,monospace}.case mark{background:var(--red);color:var(--ink);border-radius:4px;padding:0 4px}.case mark.ok{background:#7ce0b4}
+@media(max-width:820px){.case>section{grid-template-columns:minmax(0,1fr)}.flow{grid-auto-flow:row}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%) rotate(135deg)}}
+</style>

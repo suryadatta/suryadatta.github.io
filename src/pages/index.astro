@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Rebook from '../components/visuals/Rebook.astro';
+import Bars from '../components/visuals/Bars.astro';
+import Ledger from '../components/visuals/Ledger.astro';
+import Report from '../components/visuals/Report.astro';
+import Freeze from '../components/visuals/Freeze.astro';
+import Layers from '../components/visuals/Layers.astro';
+import Parity from '../components/visuals/Parity.astro';
+import { numbers, cases, more, habits, jobs, skills, links } from '../data/site.js';
+const [reb, sql, dup, bug, rel, tst, net] = cases;
+const url = c => `/work/${c.slug}/`;
+---
+<Base title="Surya Datta, full stack engineer" description="Full stack engineer with 8+ years in C#, .NET, SQL Server, React and TypeScript, working on bookings, payments and AI tools for engineering teams.">
+  <section class="hero wrap"><h1>Booking and payment software people can rely on</h1>
+    <p>I’m Surya, a full stack engineer with 8+ years in .NET, SQL Server, React and TypeScript. I build products end to end, and AI tools that help teams ship them safely.</p>
+    <div class="btns"><a class="b" href="#work">See my work</a><a class="b l" href="/Surya-Datta-CV.pdf" download>Download CV</a></div></section>
+
+  <section class="bento wrap" id="work" aria-label="Work">
+    <div class="c wide sky"><div class="tx"><h2>{reb.title}</h2><p>{reb.line} It went from empty repository to production in six weeks.</p><a class="go" href={url(reb)}>Read the story<span class="vh">: {reb.title}</span></a></div><Rebook /></div>
+    <a class="c dark" href={url(sql)}><div class="v"><Bars /></div><h2>{sql.title}</h2><p>{sql.line}</p><span class="go">Read the story</span></a>
+    <a class="c grey" href={url(dup)}><div class="v"><Ledger /></div><h2>{dup.title}</h2><p>{dup.line}</p><span class="go">Read the story</span></a>
+    <a class="c wide mint rev" href={url(bug)}><Report /><div class="tx"><h2>{bug.title}</h2><p>{bug.line} It runs every weekday morning.</p><span class="go">Read the story</span></div></a>
+    <a class="c sand" href={url(rel)}><div class="v"><Freeze /></div><h2>{rel.title}</h2><p>{rel.line}</p><span class="go">Read the story</span></a>
+    <a class="c sky" href={url(tst)}><div class="v"><Layers /></div><h2>{tst.title}</h2><p>{tst.line}</p><span class="go">Read the story</span></a>
+    <a class="c wide dark" href={url(net)}><div class="tx"><h2>{net.title}</h2><p>{net.line} It’s in testing now.</p><span class="go">Read the story</span></div><Parity /></a>
+  </section>
+
+  <section class="nums wrap"><h2>I work on Booker, part of Playlist (Mindbody)</h2><dl>{numbers.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl></section>
+
+  <section class="more wrap"><h2>More from the job</h2><div>{more.map(([h, p]) => <article><h3>{h}</h3><p>{p}</p></article>)}</div></section>
+
+  <section class="how grey"><div class="wrap"><h2>How I work</h2><div>{habits.map(([h, p]) => <article><h3>{h}</h3><p>{p}</p></article>)}</div></div></section>
+
+  <section id="experience" class="split wrap"><h2>Experience</h2><div>{jobs.map((j, i) => <details open={i === 0}><summary><b>{j.title}</b><span>{j.where}</span><span>{j.when}</span></summary><ul>{j.points.map(p => <li>{p}</li>)}</ul></details>)}</div></section>
+
+  <section id="skills" class="split wrap"><h2>Skills</h2><dl>{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Education</dt><dd>B.Tech in Mechanical Engineering, Vellore Institute of Technology, 2014 to 2018.<br>Co-authored a research paper in the UPB Scientific Bulletin, 2018: <a class="paper" href={links.paper}>Flexural and fracture analysis of polymer metal hybrid composite panels reinforced with natural fibers</a> (PDF).</dd></div><div><dt>Awards</dt><dd>Best Team Award, Playlist India, 2026. Team Award, Mindbody India, 2024. LTI Pride Award, 2020.</dd></div></dl></section>
+
+  <section class="wrap end" id="contact"><div class="dark"><h2>Hiring for a senior full stack role?</h2><p>I’m based in India and work remotely. Email is the quickest way to reach me.</p><div class="btns"><a class="b" href={`mailto:${links.email}`}>{links.email}</a><a class="b l" href={links.linkedin}>LinkedIn</a></div></div></section>
+</Base>
+<style>
+.hero{text-align:center;padding-block:64px 60px;display:grid;justify-items:center;gap:22px}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.04;letter-spacing:-.04em;max-width:22ch}.hero p{font-size:20px;max-width:58ch}.hero .btns{justify-content:center}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.c{border-radius:20px;padding:36px;text-decoration:none;display:flex;flex-direction:column}.c p{margin-top:10px}.c .go{margin-top:auto;padding-top:20px;text-underline-offset:4px;text-decoration:none}
+a.c:hover .go,a.go:hover{text-decoration:underline}.v{height:210px;margin-bottom:26px;display:flex;align-items:center}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px;align-items:center;padding:54px}.wide h2{font-size:clamp(28px,3vw,38px)}.wide .tx p{font-size:18.5px}.tx .go{display:inline-block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nums{padding-block:96px 88px;text-align:center}.nums dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}.nums dl div{display:flex;flex-direction:column-reverse}.nums dd{font-size:clamp(36px,4.6vw,56px);font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1.1}
+.more{padding-bottom:84px}.more>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px;margin-top:30px}h3{font-size:20px}.more p,.how p{margin-top:8px}
+.how{padding-block:72px;margin-bottom:84px}.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px 32px}.how .wrap>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px 32px;padding-bottom:76px}
+details{border-top:1px solid var(--rule)}summary{display:grid;grid-template-columns:5fr 5fr 2fr 20px;gap:16px;padding:18px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:22px;line-height:1.1;color:var(--blue)}details[open] summary::after{content:'\2212'}summary:hover b{color:var(--blue)}details ul{padding:0 0 22px 18px}details li{margin-bottom:5px}
+.split dl div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 16px;padding-block:15px;border-top:1px solid var(--rule)}.paper{color:var(--blue);text-underline-offset:3px}.split dt{font-weight:650;color:var(--ink)}
+.end{padding-bottom:64px}.end>div{border-radius:20px;padding:clamp(32px,5vw,60px);display:grid;gap:16px}.end .btns{margin-top:10px}
+@media(max-width:820px){.how .wrap{grid-template-columns:minmax(0,1fr)}.more>div{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-block:36px 44px}.bento,.wide,.split{grid-template-columns:minmax(0,1fr)}.c,.wide{padding:26px;gap:0}.wide{gap:28px}.rev .tx{order:-1}.v{height:auto;padding-block:6px}.nums{padding-block:68px 60px}.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 16px}summary span{grid-column:1}summary::after{grid-area:1/2}}
+@media(max-width:560px){.more>div,.how .wrap>div{grid-template-columns:minmax(0,1fr)}.split dl div{grid-template-columns:minmax(0,1fr)}.wide{padding:26px 16px}.wide .tx{padding-inline:10px}}
+</style>

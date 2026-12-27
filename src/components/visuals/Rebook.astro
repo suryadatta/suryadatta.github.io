@@ -1,0 +1,64 @@
+---
+// A working sketch of the rebooking screen. Sample data; nothing leaves the page.
+const days = [['Mon', 8], ['Tue', 9], ['Wed', 10], ['Thu', 11], ['Fri', 12]];
+const times = ['9:00', '10:30', '11:00', '1:30', '3:00', '4:30'];
+---
+<div class="app" role="group" aria-label="Try the rebooking screen, sample data">
+  <div class="form">
+    <p class="hd">Book next visit <small>Try it</small></p>
+    <p class="svc"><b>Cut and colour</b><span>90 min</span></p>
+    <div class="days" role="group" aria-label="Day">{days.map(([d, n]) => <button type="button" data-day={`${d} ${n}`} aria-pressed={n === 10 ? 'true' : 'false'}>{d}<b>{n}</b></button>)}</div>
+    <div class="hrs" role="group" aria-label="Time">{times.map(t => <button type="button" data-time={t} aria-pressed={t === '10:30' ? 'true' : 'false'}>{t}</button>)}</div>
+    <button type="button" class="cta">Hold card and book</button>
+  </div>
+  <div class="ok" hidden><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1d4ed8"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="hd" tabindex="-1">Next visit booked</p><p class="det"></p><button type="button" class="again">Book another</button></div>
+  <p class="live" aria-live="polite"></p>
+</div>
+<style>
+.app{background:#fff;color:var(--text);border-radius:16px;padding:24px;box-shadow:0 24px 50px -22px #1d3a8a66;font-size:15.5px;display:grid}
+.form,.ok{grid-area:1/1}.form[data-off]{visibility:hidden}
+.hd{font-size:20px;font-weight:650;color:var(--ink);display:flex;justify-content:space-between;align-items:center;outline:0}.hd small{font-size:14px;color:var(--blue);background:var(--sky);border-radius:6px;padding:3px 9px}
+.svc{display:flex;justify-content:space-between;border:1px solid var(--rule);border-radius:9px;padding:11px 14px;margin-top:14px}
+.days,.hrs{display:grid;gap:7px;margin-top:12px}.days{grid-template-columns:repeat(5,1fr)}.hrs{grid-template-columns:repeat(3,1fr)}
+button{appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;border-radius:9px;background:var(--grey);min-height:44px;padding:7px 2px}button b{display:block;font-size:17px}
+button:hover{background:#e1e7f5}[aria-pressed=true],[aria-pressed=true]:hover{background:var(--blue);color:#fff}[aria-pressed=true] b{color:#fff}
+.hrs button:disabled{background:none;color:#8a92a3;text-decoration:line-through;cursor:default}
+.cta,.cta:hover{width:100%;background:var(--ink);color:#fff;font-weight:600;margin-top:14px;min-height:48px}.cta:hover{background:#263149}.cta[aria-disabled]{background:#5b6579}
+.ok:not([hidden]){display:grid;align-content:center;justify-items:center;text-align:center;gap:10px}.ok .hd{font-size:24px;margin-top:6px}.again{padding:0 18px;margin-top:8px}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){.ok svg{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{scale:.5;opacity:0}}button{transition:background-color .15s}}
+</style>
+<script>
+document.querySelectorAll<HTMLElement>('.app').forEach(app => {
+  const q = <T extends HTMLElement>(s: string) => app.querySelector<T>(s)!;
+  const days = [...app.querySelectorAll<HTMLButtonElement>('[data-day]')], hrs = [...app.querySelectorAll<HTMLButtonElement>('[data-time]')];
+  const form = q('.form'), ok = q('.ok'), cta = q<HTMLButtonElement>('.cta'), live = q('.live');
+  // Times already taken on each day.
+  const taken: Record<string, string[]> = { 'Mon 8': ['9:00', '3:00'], 'Tue 9': ['11:00', '1:30', '4:30'], 'Wed 10': ['11:00'], 'Thu 11': ['9:00', '10:30'], 'Fri 12': ['1:30', '3:00'] };
+  const press = (set: HTMLButtonElement[], b: HTMLButtonElement) => set.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const chosen = (set: HTMLButtonElement[]) => set.find(x => x.getAttribute('aria-pressed') === 'true')!;
+  const show = () => {
+    const t = taken[chosen(days).dataset.day!];
+    hrs.forEach(h => { h.disabled = t.includes(h.dataset.time!); });
+    if (chosen(hrs).disabled) { const f = hrs.find(h => !h.disabled); if (f) press(hrs, f); }
+  };
+  let busy = false;
+  days.forEach(b => b.addEventListener('click', () => { if (!busy) { press(days, b); show(); } }));
+  hrs.forEach(b => b.addEventListener('click', () => { if (!busy) press(hrs, b); }));
+  cta.addEventListener('click', async () => {
+    if (busy) return; busy = true; cta.setAttribute('aria-disabled', 'true');
+    const day = chosen(days).dataset.day!, time = chosen(hrs).dataset.time!;
+    for (const s of ['Holding card', 'Saving booking']) { cta.textContent = s; live.textContent = s; await new Promise(r => setTimeout(r, 700)); }
+    taken[day].push(time);
+    q('.det').textContent = `${day}, ${time}. Card held first, then the booking was saved.`;
+    form.dataset.off = ''; ok.hidden = false; live.textContent = ''; q('.ok .hd').focus({ preventScroll: true });
+    cta.textContent = 'Hold card and book'; cta.removeAttribute('aria-disabled'); busy = false;
+  });
+  q('.again').addEventListener('click', () => {
+    if (hrs.every(h => taken[chosen(days).dataset.day!].includes(h.dataset.time!))) press(days, days.find(d => taken[d.dataset.day!].length < hrs.length) ?? days[0]);
+    show(); ok.hidden = true; delete form.dataset.off; chosen(days).focus({ preventScroll: true });
+  });
+  show();
+});
+</script>

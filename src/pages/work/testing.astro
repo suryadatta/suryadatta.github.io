@@ -1,0 +1,20 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="testing">
+  <section><h2>The problem</h2><div class="t">
+    <p>Our main codebase had tests, but they needed a database and didn’t run on pull requests. The browser tests lived in a separate repository. A failing test couldn’t stop the change that caused it, so bugs were found late.</p></div></section>
+  <figure>
+    <div class="lane"><h3>Before</h3><ol class="flow"><li><b>Change</b>An engineer opens a pull request</li><li><b>Merge</b>After a review</li><li class="hot"><b>Test</b>Later, in another place</li><li class="hot"><b>Bug found</b>After the engineer has moved on</li></ol></div>
+    <div class="lane"><h3>After</h3><ol class="flow"><li><b>Change</b>An engineer opens a pull request</li><li class="good"><b>Unit tests</b>Fast, with no database</li><li class="good"><b>Pass or stop</b>A failure blocks the merge</li><li><b>Merge</b>With the bug already caught</li></ol></div>
+    <figcaption>Same change, but the answer now arrives while the engineer is still working on it.</figcaption></figure>
+  <section><h2>What I did</h2><div class="t"><ul>
+    <li><b>Built a small, fast start.</b> A set of unit tests that needs no database, so nobody has a reason to skip it.</li>
+    <li><b>Made it required.</b> It began in August, and by September passing was a condition for merging. I walked the team through it and wrote the guide.</li>
+    <li><b>Looked at the evidence.</b> I went through 24,000+ existing test cases and the recent bugs. Most of the web bugs needed an API test, not another browser test.</li>
+    <li><b>Changed the plan after feedback.</b> I took the case to QA and engineers over several rounds, and revised it each time, until we agreed on which kind of test belongs where.</li></ul></div></section>
+  <section><h2>The result</h2><div class="t">
+    <p>No change to the main codebase merges unless its unit tests pass. QA adopted the test layers I proposed, and other apps now have a plan for getting there.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>People adopt a check that is fast and rarely wrong. Starting small did more than asking for full coverage would have.</p></div></section>
+</Case>

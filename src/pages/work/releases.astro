@@ -1,0 +1,22 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="releases">
+  <section><h2>The problem</h2><div class="t">
+    <p>Our team took over Booker’s releases in 2022, and I designed how we would run them. It worked, but it leaned on whoever knew the steps. A finished change could still miss a release because one tag or one merge was forgotten.</p></div></section>
+  <figure><ol class="flow">
+    <li class="good"><b>Kick off</b>Create the release and tell everyone</li><li class="good"><b>Collect</b>Move each finished change into it</li>
+    <li class="good"><b>Check</b>On freeze day, look for anything missing</li><li><b>Deploy</b>A person approves and releases</li><li class="good"><b>Close</b>Update records and tidy up</li></ol>
+    <figcaption>The tools handle the steps in green. Deploys, approvals and feature switches stay with a person.</figcaption></figure>
+  <section><h2>What I decided</h2><div class="t"><ul>
+    <li><b>Write it down, then automate it.</b> I started with a plain runbook. Once the steps were clear, I turned them into AI skills that any engineer can run.</li>
+    <li><b>Look for what’s missing.</b> The freeze-day check compares finished work with the release. On its first real use it found seven of my own changes that would have been left out.</li>
+    <li><b>Let GitHub enforce the rules.</b> 27 repositories now have an owning team, protected releases and one default branch. Nobody has to remember which rule applies where.</li>
+    <li><b>Compare environments every week.</b> A check lists settings that differ between test and production, so a feature that passed testing behaves the same when it’s live.</li></ul></div></section>
+  <section><h2>The trade-off</h2><div class="t">
+    <p>Automating everything would have been faster. I kept a person on every step that reaches customers, because a release tool should never be able to surprise anyone.</p></div></section>
+  <section><h2>The result</h2><div class="t">
+    <p>One command starts a release, one moves a change into it, and one tells you what you forgot. The rules are the same in every repository, for people and for AI agents.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>A tool isn’t finished when it works for me. The real test is whether someone else can run a whole release with it.</p></div></section>
+</Case>

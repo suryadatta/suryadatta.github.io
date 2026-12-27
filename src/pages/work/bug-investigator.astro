@@ -1,0 +1,24 @@
+---
+import Case from '../../layouts/Case.astro';
+---
+<Case slug="bug-investigator">
+  <section><h2>The problem</h2><div class="t">
+    <p>New bugs waited for an engineer to have time to look. The first hour of each one was the same: read the ticket, search the logs, find the code, work out who is affected.</p></div></section>
+  <figure><ol class="flow">
+    <li><b>New bug</b>Picked up each weekday morning</li><li class="good"><b>Gather</b>Ticket, production logs and code</li>
+    <li class="good"><b>Explain</b>Likely cause, evidence and customer impact</li><li class="good"><b>Suggest a fix</b>Only if it is confident, and the build and tests pass</li><li><b>A person decides</b>Engineers review and merge</li></ol>
+    <figcaption>The agent’s steps are in green. It can suggest a change. It can’t merge or release one.</figcaption></figure>
+  <section><h2>What I decided</h2><div class="t"><ul>
+    <li><b>Start with reports only.</b> At first it could only post what it found. Suggesting fixes came later, and only when the build and tests pass.</li>
+    <li><b>Ask for evidence.</b> Every cause comes with the log lines and code behind it, so an engineer can check it quickly.</li>
+    <li><b>Update, don’t repeat.</b> When it learns more, it edits its earlier note, so the ticket stays readable.</li></ul></div></section>
+  <section><h2>Testing the AI</h2><div class="t">
+    <p>I also brought AI review to our pull requests. To keep it useful, I built an eval set from past bugs in our own code and measured whether the reviewer catches them.</p></div></section>
+  <figure><ol class="flow">
+    <li><b>New review rule</b>Someone has an idea</li><li class="good"><b>Run on past bugs</b>Real ones, with known answers</li><li class="good"><b>Compare scores</b>With and without the rule</li><li><b>Keep or drop</b>It stays only if more bugs are caught</li></ol>
+    <figcaption>How a review rule earns its place.</figcaption></figure>
+  <section><h2>The result</h2><div class="t">
+    <p>New bugs get a first investigation every weekday morning, and the agent has raised its own fix pull requests for engineers to review.</p></div></section>
+  <section><h2>What I learned</h2><div class="t">
+    <p>More instructions often made the results worse. Rules that matter belong in tests and automatic checks. The prompt should stay short.</p></div></section>
+</Case>
